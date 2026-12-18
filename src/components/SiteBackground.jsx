@@ -35,16 +35,17 @@ export default function SiteBackground({ imageSrc }) {
         }}
       />
 
-      {/* Subtle Dot Grid (instead of lines) */}
+            {/* Subtle Diagonal Lines Pattern */}
       <div
-        className="absolute inset-0 opacity-[0.12]"
+        className="absolute inset-0 opacity-[0.06]"
         style={{
-          backgroundImage: 'radial-gradient(#99f6e4 1px, transparent 1px)',
-          backgroundSize: '32px 32px',
-          WebkitMaskImage: 'linear-gradient(to bottom, black 30%, transparent 90%)',
-          maskImage: 'linear-gradient(to bottom, black 30%, transparent 90%)',
+          backgroundImage:
+            'repeating-linear-gradient(45deg, #99f6e4 0, #99f6e4 1px, transparent 0, transparent 28px)',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 25%, transparent 85%)',
+          maskImage: 'linear-gradient(to bottom, black 25%, transparent 85%)',
         }}
       />
+
 
       {/* Film Grain */}
       <div
