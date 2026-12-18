@@ -1,63 +1,63 @@
-// Clear & Visible Animated Mesh Gradient Theme
+// Deep Teal-Blue Studio Theme for Graphic Designer Portfolio
 
-export default function SiteBackground() {
+const GRAIN =
+  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")";
+
+export default function SiteBackground({ imageSrc }) {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 -z-10 pointer-events-none overflow-hidden"
-      style={{ backgroundColor: '#050b18' }}
+      className="fixed inset-0 -z-10 pointer-events-none"
+      style={{
+        background: 'linear-gradient(145deg, #071925 0%, #0b2c3d 48%, #040d14 100%)',
+      }}
     >
-      <style>{`
-        @keyframes meshMove1 {
-          0%, 100% { transform: translate(0%, 0%) scale(1); }
-          50% { transform: translate(18%, 12%) scale(1.2); }
-        }
-        @keyframes meshMove2 {
-          0%, 100% { transform: translate(0%, 0%) scale(1.1); }
-          50% { transform: translate(-20%, -10%) scale(0.95); }
-        }
-        @keyframes meshMove3 {
-          0%, 100% { transform: translate(0%, 0%) scale(1); }
-          50% { transform: translate(12%, -18%) scale(1.25); }
-        }
-      `}</style>
+      {imageSrc && (
+        <>
+          <img
+            src={imageSrc}
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-[#071925]/80" />
+        </>
+      )}
 
-      {/* Mesh Blob 1: Bright Royal Blue (Top Left) */}
+      {/* Soft Teal & Cyan Studio Glows */}
       <div
-        className="absolute -top-32 -left-32 w-[600px] h-[600px] rounded-full opacity-55"
+        className="absolute inset-0"
         style={{
-          background: 'radial-gradient(circle, #2563eb 0%, transparent 70%)',
-          filter: 'blur(90px)',
-          animation: 'meshMove1 10s ease-in-out infinite',
+          background: `
+            radial-gradient(60% 50% at 15% 10%, rgba(20,184,166,0.22), transparent 65%),
+            radial-gradient(50% 45% at 85% 20%, rgba(14,165,233,0.18), transparent 65%),
+            radial-gradient(55% 40% at 50% 95%, rgba(245,158,11,0.10), transparent 70%)
+          `,
         }}
       />
 
-      {/* Mesh Blob 2: Vibrant Teal-Cyan (Right Side) */}
+      {/* Subtle Dot Grid (instead of lines) */}
       <div
-        className="absolute top-1/4 -right-32 w-[580px] h-[580px] rounded-full opacity-50"
+        className="absolute inset-0 opacity-[0.12]"
         style={{
-          background: 'radial-gradient(circle, #06b6d4 0%, transparent 70%)',
-          filter: 'blur(90px)',
-          animation: 'meshMove2 12s ease-in-out infinite',
+          backgroundImage: 'radial-gradient(#99f6e4 1px, transparent 1px)',
+          backgroundSize: '32px 32px',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 30%, transparent 90%)',
+          maskImage: 'linear-gradient(to bottom, black 30%, transparent 90%)',
         }}
       />
 
-      {/* Mesh Blob 3: Rich Indigo-Purple (Bottom Center) */}
+      {/* Film Grain */}
       <div
-        className="absolute -bottom-32 left-1/4 w-[620px] h-[620px] rounded-full opacity-45"
-        style={{
-          background: 'radial-gradient(circle, #7c3aed 0%, transparent 70%)',
-          filter: 'blur(100px)',
-          animation: 'meshMove3 14s ease-in-out infinite',
-        }}
+        className="absolute inset-0 opacity-[0.04] mix-blend-overlay"
+        style={{ backgroundImage: GRAIN }}
       />
 
-      {/* Soft Dark Overlay so text & yellow buttons stay readable */}
+      {/* Vignette */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(120% 90% at 50% 45%, transparent 30%, rgba(3, 7, 18, 0.72) 100%)',
+            'radial-gradient(115% 90% at 50% 40%, transparent 45%, rgba(2,8,14,0.68) 100%)',
         }}
       />
     </div>
