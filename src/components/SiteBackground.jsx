@@ -1,65 +1,63 @@
-// Smooth Shifting Gradient Background (Clean & Animated)
+// Clear & Visible Animated Mesh Gradient Theme
 
-const GRAIN =
-  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.45 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")";
-
-export default function SiteBackground({ imageSrc }) {
+export default function SiteBackground() {
   return (
     <div
       aria-hidden="true"
       className="fixed inset-0 -z-10 pointer-events-none overflow-hidden"
+      style={{ backgroundColor: '#050b18' }}
     >
       <style>{`
-        @keyframes gradientShift {
-          0% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
+        @keyframes meshMove1 {
+          0%, 100% { transform: translate(0%, 0%) scale(1); }
+          50% { transform: translate(18%, 12%) scale(1.2); }
+        }
+        @keyframes meshMove2 {
+          0%, 100% { transform: translate(0%, 0%) scale(1.1); }
+          50% { transform: translate(-20%, -10%) scale(0.95); }
+        }
+        @keyframes meshMove3 {
+          0%, 100% { transform: translate(0%, 0%) scale(1); }
+          50% { transform: translate(12%, -18%) scale(1.25); }
         }
       `}</style>
 
-      {/* Shifting Gradient Layer */}
+      {/* Mesh Blob 1: Bright Royal Blue (Top Left) */}
       <div
-        className="absolute inset-0"
+        className="absolute -top-32 -left-32 w-[600px] h-[600px] rounded-full opacity-55"
         style={{
-          background:
-            'linear-gradient(-45deg, #061326, #0c2b4e, #0a3142, #121c42, #071925)',
-          backgroundSize: '300% 300%',
-          animation: 'gradientShift 16s ease infinite',
+          background: 'radial-gradient(circle, #2563eb 0%, transparent 70%)',
+          filter: 'blur(90px)',
+          animation: 'meshMove1 10s ease-in-out infinite',
         }}
       />
 
-      {imageSrc && (
-        <>
-          <img
-            src={imageSrc}
-            alt=""
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-[#061326]/78" />
-        </>
-      )}
-
-      {/* Subtle Soft Light at Top */}
+      {/* Mesh Blob 2: Vibrant Teal-Cyan (Right Side) */}
       <div
-        className="absolute inset-0"
+        className="absolute top-1/4 -right-32 w-[580px] h-[580px] rounded-full opacity-50"
         style={{
-          background:
-            'radial-gradient(60% 45% at 50% 0%, rgba(56,189,248,0.16), transparent 70%)',
+          background: 'radial-gradient(circle, #06b6d4 0%, transparent 70%)',
+          filter: 'blur(90px)',
+          animation: 'meshMove2 12s ease-in-out infinite',
         }}
       />
 
-      {/* Film Grain */}
+      {/* Mesh Blob 3: Rich Indigo-Purple (Bottom Center) */}
       <div
-        className="absolute inset-0 opacity-[0.04] mix-blend-overlay"
-        style={{ backgroundImage: GRAIN }}
+        className="absolute -bottom-32 left-1/4 w-[620px] h-[620px] rounded-full opacity-45"
+        style={{
+          background: 'radial-gradient(circle, #7c3aed 0%, transparent 70%)',
+          filter: 'blur(100px)',
+          animation: 'meshMove3 14s ease-in-out infinite',
+        }}
       />
 
-      {/* Vignette */}
+      {/* Soft Dark Overlay so text & yellow buttons stay readable */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(115% 90% at 50% 40%, transparent 45%, rgba(2,6,16,0.68) 100%)',
+            'radial-gradient(120% 90% at 50% 45%, transparent 30%, rgba(3, 7, 18, 0.72) 100%)',
         }}
       />
     </div>
