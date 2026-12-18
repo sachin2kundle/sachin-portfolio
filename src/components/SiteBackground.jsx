@@ -1,4 +1,4 @@
-// Deep Teal-Blue Studio Theme for Graphic Designer Portfolio
+// Deep Teal-Blue Theme with Subtle Animated Floating Glows (No Dots)
 
 const GRAIN =
   "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")";
@@ -7,11 +7,23 @@ export default function SiteBackground({ imageSrc }) {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 -z-10 pointer-events-none"
+      className="fixed inset-0 -z-10 pointer-events-none overflow-hidden"
       style={{
         background: 'linear-gradient(145deg, #071925 0%, #0b2c3d 48%, #040d14 100%)',
       }}
     >
+      {/* Animated Glows CSS */}
+      <style>{`
+        @keyframes floatGlow1 {
+          0%, 100% { transform: translate(0px, 0px) scale(1); }
+          50% { transform: translate(40px, 30px) scale(1.1); }
+        }
+        @keyframes floatGlow2 {
+          0%, 100% { transform: translate(0px, 0px) scale(1); }
+          50% { transform: translate(-35px, -25px) scale(1.08); }
+        }
+      `}</style>
+
       {imageSrc && (
         <>
           <img
@@ -23,26 +35,30 @@ export default function SiteBackground({ imageSrc }) {
         </>
       )}
 
-      {/* Soft Teal & Cyan Studio Glows */}
+      {/* Animated Teal Glow */}
       <div
-        className="absolute inset-0"
+        className="absolute -top-24 -left-24 w-[500px] h-[500px] rounded-full opacity-25"
         style={{
-          background: `
-            radial-gradient(60% 50% at 15% 10%, rgba(20,184,166,0.22), transparent 65%),
-            radial-gradient(50% 45% at 85% 20%, rgba(14,165,233,0.18), transparent 65%),
-            radial-gradient(55% 40% at 50% 95%, rgba(245,158,11,0.10), transparent 70%)
-          `,
+          background: 'radial-gradient(circle, rgba(20,184,166,0.5) 0%, transparent 70%)',
+          animation: 'floatGlow1 10s ease-in-out infinite',
         }}
       />
 
-      {/* Subtle Dot Grid (instead of lines) */}
+      {/* Animated Cyan-Blue Glow */}
       <div
-        className="absolute inset-0 opacity-[0.12]"
+        className="absolute top-1/4 -right-20 w-[450px] h-[450px] rounded-full opacity-20"
         style={{
-          backgroundImage: 'radial-gradient(#99f6e4 1px, transparent 1px)',
-          backgroundSize: '32px 32px',
-          WebkitMaskImage: 'linear-gradient(to bottom, black 30%, transparent 90%)',
-          maskImage: 'linear-gradient(to bottom, black 30%, transparent 90%)',
+          background: 'radial-gradient(circle, rgba(14,165,233,0.5) 0%, transparent 70%)',
+          animation: 'floatGlow2 12s ease-in-out infinite',
+        }}
+      />
+
+      {/* Subtle Warm Bottom Glow */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(55% 40% at 50% 95%, rgba(245,158,11,0.10), transparent 70%)',
         }}
       />
 
@@ -63,4 +79,5 @@ export default function SiteBackground({ imageSrc }) {
     </div>
   );
 }
+
 
