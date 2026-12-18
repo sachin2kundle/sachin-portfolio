@@ -1,9 +1,7 @@
-// Premium rich blue theme background for a graphic designer portfolio.
-// Layers (bottom → top): royal navy base, vibrant blue glows, fine grid, film grain, vignette.
-// Pure CSS gradients only (no blur filters), so it stays light on mobile.
+// Deep Teal-Blue Studio Theme for Graphic Designer Portfolio
 
 const GRAIN =
-  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")";
+  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")";
 
 export default function SiteBackground({ imageSrc }) {
   return (
@@ -11,10 +9,9 @@ export default function SiteBackground({ imageSrc }) {
       aria-hidden="true"
       className="fixed inset-0 -z-10 pointer-events-none"
       style={{
-        background: 'linear-gradient(135deg, #0a1938 0%, #0f2b5c 50%, #071329 100%)',
+        background: 'linear-gradient(145deg, #071925 0%, #0b2c3d 48%, #040d14 100%)',
       }}
     >
-      {/* Optional image, darkened with blue tint */}
       {imageSrc && (
         <>
           <img
@@ -22,49 +19,48 @@ export default function SiteBackground({ imageSrc }) {
             alt=""
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-[#0a1938]/80" />
+          <div className="absolute inset-0 bg-[#071925]/80" />
         </>
       )}
 
-      {/* Vibrant blue glows */}
+      {/* Soft Teal & Cyan Studio Glows */}
       <div
         className="absolute inset-0"
         style={{
           background: `
-            radial-gradient(65% 55% at 50% -5%, rgba(56,189,248,0.28), transparent 70%),
-            radial-gradient(50% 45% at 100% 75%, rgba(59,130,246,0.24), transparent 70%),
-            radial-gradient(45% 40% at 0% 50%, rgba(14,165,233,0.20), transparent 70%),
-            radial-gradient(40% 30% at 50% 105%, rgba(37,99,235,0.22), transparent 70%)
+            radial-gradient(60% 50% at 15% 10%, rgba(20,184,166,0.22), transparent 65%),
+            radial-gradient(50% 45% at 85% 20%, rgba(14,165,233,0.18), transparent 65%),
+            radial-gradient(55% 40% at 50% 95%, rgba(245,158,11,0.10), transparent 70%)
           `,
         }}
       />
 
-      {/* Fine grid, fades out toward the bottom */}
+      {/* Subtle Dot Grid (instead of lines) */}
       <div
-        className="absolute inset-0 opacity-[0.07]"
+        className="absolute inset-0 opacity-[0.12]"
         style={{
-          backgroundImage:
-            'linear-gradient(#93c5fd 1px, transparent 1px), linear-gradient(90deg, #93c5fd 1px, transparent 1px)',
-          backgroundSize: '56px 56px',
-          WebkitMaskImage: 'linear-gradient(to bottom, black, transparent 75%)',
-          maskImage: 'linear-gradient(to bottom, black, transparent 75%)',
+          backgroundImage: 'radial-gradient(#99f6e4 1px, transparent 1px)',
+          backgroundSize: '32px 32px',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 30%, transparent 90%)',
+          maskImage: 'linear-gradient(to bottom, black 30%, transparent 90%)',
         }}
       />
 
-      {/* Film grain for a printed / premium feel */}
+      {/* Film Grain */}
       <div
-        className="absolute inset-0 opacity-[0.05] mix-blend-overlay"
+        className="absolute inset-0 opacity-[0.04] mix-blend-overlay"
         style={{ backgroundImage: GRAIN }}
       />
 
-      {/* Soft blue-black vignette */}
+      {/* Vignette */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(120% 90% at 50% 40%, transparent 50%, rgba(4,12,30,0.6) 100%)',
+            'radial-gradient(115% 90% at 50% 40%, transparent 45%, rgba(2,8,14,0.68) 100%)',
         }}
       />
     </div>
   );
 }
+
