@@ -34,18 +34,22 @@ export default function SiteBackground({ imageSrc }) {
           `,
         }}
       />
-
-                       {/* Blueprint Square Grid Pattern */}
+   <style>{`
+        @keyframes moveLines {
+          0% { background-position: 0 0; }
+          100% { background-position: 56px 56px; }
+        }
+      `}</style>
+                      {/* Animated Subtle Diagonal Lines */}
       <div
-        className="absolute inset-0 opacity-[0.06]"
+        className="absolute inset-0 opacity-[0.07]"
         style={{
-          backgroundImage: `
-            linear-gradient(#99f6e4 1px, transparent 1px),
-            linear-gradient(90deg, #99f6e4 1px, transparent 1px)
-          `,
-          backgroundSize: '42px 42px',
-          WebkitMaskImage: 'radial-gradient(ellipse at 50% 30%, black 40%, transparent 85%)',
-          maskImage: 'radial-gradient(ellipse at 50% 30%, black 40%, transparent 85%)',
+          backgroundImage:
+            'repeating-linear-gradient(45deg, #5eead4 0, #5eead4 1px, transparent 1px, transparent 28px)',
+          backgroundSize: '56px 56px',
+          animation: 'moveLines 12s linear infinite',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 35%, transparent 90%)',
+          maskImage: 'linear-gradient(to bottom, black 35%, transparent 90%)',
         }}
       />
 
