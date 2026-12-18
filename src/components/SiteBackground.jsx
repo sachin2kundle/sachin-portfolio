@@ -35,15 +35,20 @@ export default function SiteBackground({ imageSrc }) {
         }}
       />
 
-                  {/* Subtle Plus (+) Cross Pattern */}
+                       {/* Blueprint Square Grid Pattern */}
       <div
-        className="absolute inset-0 opacity-[0.14]"
+        className="absolute inset-0 opacity-[0.06]"
         style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 16v8M16 20h8' stroke='%235eead4' stroke-width='1' fill='none'/%3E%3C/svg%3E")`,
-          WebkitMaskImage: 'linear-gradient(to bottom, black 30%, transparent 90%)',
-          maskImage: 'linear-gradient(to bottom, black 30%, transparent 90%)',
+          backgroundImage: `
+            linear-gradient(#99f6e4 1px, transparent 1px),
+            linear-gradient(90deg, #99f6e4 1px, transparent 1px)
+          `,
+          backgroundSize: '42px 42px',
+          WebkitMaskImage: 'radial-gradient(ellipse at 50% 30%, black 40%, transparent 85%)',
+          maskImage: 'radial-gradient(ellipse at 50% 30%, black 40%, transparent 85%)',
         }}
       />
+
 
 
 
