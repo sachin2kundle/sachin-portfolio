@@ -21,7 +21,7 @@ export default function ProfileGlow() {
         transition={{ duration: 0.8 }}
       >
         <img
-          src="/thumbnails/IMG_9574.webp"
+          src="/thumbnails/Profile-pic.webp"
           alt="Sachin Mahadev Kundle"
           className="w-full h-full object-cover object-center"
         />
