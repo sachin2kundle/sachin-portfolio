@@ -38,7 +38,7 @@ const createCategoryImages = (subCategory, folderName, filePrefix, count, descri
   });
 
 const WEDDING_IMAGES = [
-  ...createCategoryImages("Couple", "Couple", "Couple", 32, "जोड्याचे सुंदर क्षण"),
+  ...createCategoryImages("Couple", "couple", "Couple", 32, "जोड्याचे सुंदर क्षण"),
   ...createCategoryImages("Muhurthmedh", "Muhurthmedh", "Muhurthmedh", 4, "मंगल सोहळ्याची सुरुवात"),
   ...createCategoryImages("Mehandi", "Mehandi", "Mehandi", 5, "मेहंदीचा सुंदर रंग"),
   ...createCategoryImages("Engagement", "Engagement", "Engagement", 13, "नात्याची गोड सुरुवात"),
