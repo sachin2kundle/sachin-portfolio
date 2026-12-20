@@ -38,7 +38,8 @@ const createCategoryImages = (subCategory, folderName, filePrefix, count, descri
   });
 
 const WEDDING_IMAGES = [
-  ...createCategoryImages("Couple", "couple", "Couple", 32, "जोड्याचे सुंदर क्षण"),
+  ...createCategoryImages("Cover", "Cover", "Cover", 8, "अल्बम कव्हर डिझाइन"),
+  ...createCategoryImages("Couple", "Couple", "Couple", 32, "जोड्याचे सुंदर क्षण"),
   ...createCategoryImages("Muhurthmedh", "Muhurthmedh", "Muhurthmedh", 4, "मंगल सोहळ्याची सुरुवात"),
   ...createCategoryImages("Mehandi", "Mehandi", "Mehandi", 5, "मेहंदीचा सुंदर रंग"),
   ...createCategoryImages("Engagement", "Engagement", "Engagement", 13, "नात्याची गोड सुरुवात"),
@@ -46,7 +47,8 @@ const WEDDING_IMAGES = [
   ...createCategoryImages("Welcome", "Welcome", "Welcome", 9, "स्वागत सोहळा"),
   ...createCategoryImages("Bride", "Bride", "Bride", 13, "वधूचे देखणे रूप"),
   ...createCategoryImages("Groom", "Groom", "Groom", 6, "वराचा राजेशाही थाट"),
-  ...createCategoryImages("Vidhi", "Vidhi", "Vidhi", 30, "परंपरेचा साज"),
+  ...createCategoryImages("Vidhi", "Vidhi", "Vidhi", 31, "परंपरेचा साज"),
+  ...createCategoryImages("Group", "Group", "Group", 15, "सपरिवार सुंदर क्षण"),
 ];
 
 
