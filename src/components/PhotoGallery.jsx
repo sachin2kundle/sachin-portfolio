@@ -58,6 +58,7 @@ const DEFAULT_CATEGORIES = [
     name: "Wedding",
     subCategories: [
       "All",
+      "Cover",
       "Couple",
       "Muhurthmedh",
       "Mehandi",
@@ -67,9 +68,11 @@ const DEFAULT_CATEGORIES = [
       "Bride",
       "Groom",
       "Vidhi",
+      "Group",
     ],
     images: WEDDING_IMAGES,
   },
+
   // याखाली तुमची जुनी 'logos' व इतर कॅटेगरी तशीच राहू द्या
 {
     id: "logos",
